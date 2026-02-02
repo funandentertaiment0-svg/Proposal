@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  background: white;
+  padding: 40px 30px;
+  border-radius: 18px;
+  width: 90%;
+  max-width: 380px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+h1 {
+  color: #ff4f7a;
+  margin-bottom: 10px;
+}
+
+p {
+  color: #555;
+  margin-bottom: 25px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+button {
+  flex: 1;
+  padding: 12px;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+#yesBtn {
+  background: #ff4f7a;
+  color: white;
+}
+
+#noBtn {
+  background: #ddd;
+}
+
+.hidden {
+  display: none;
+}
+
+#result {
+  margin-top: 20px;
+  font-size: 20px;
+  font-weight: bold;
+  color: #ff4f7a;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Hey ❤️</h1>
+  <p>I have something important to ask you...</p>
+
+  <h2>Will you marry me? 💍</h2>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes 😍</button>
+    <button id="noBtn">No 🙄</button>
+  </div>
+
+  <div id="result" class="hidden"></div>
+</div>
+
+<script>
+let noCount = 0;
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const result = document.getElementById("result");
+
+noBtn.addEventListener("click", () => {
+  noCount++;
+
+  if (noCount === 1) {
+    noBtn.innerText = "Are you sure? 🤨";
+  } 
+  else if (noCount === 2) {
+    noBtn.innerText = "Really? 😑";
+  } 
+  else if (noCount === 3) {
+    noBtn.innerText = "You are lying 😏";
+  } 
+  else {
+    noBtn.style.position = "absolute";
+    noBtn.style.left = Math.random() * 70 + "%";
+    noBtn.style.top = Math.random() * 70 + "%";
+  }
+});
+
+yesBtn.addEventListener("click", () => {
+  document.querySelector(".buttons").style.display = "none";
+  result.classList.remove("hidden");
+  result.innerHTML = "YAYYY 😍❤️ I knew it! You made me the happiest person alive 💕";
+});
+</script>
+
+</body>
+</html>
